@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import joblib
+import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
@@ -65,6 +66,17 @@ def get_train_test_split():
     )
 
 
+def get_train_test_indices():
+    """Return (train_indices, test_indices) into the full dataframe. Same split as get_train_test_split."""
+    df = load_data(drop_id=True)
+    y = df["diagnosis"]
+    indices = np.arange(len(df))
+    train_idx, test_idx = train_test_split(
+        indices, test_size=TEST_SIZE, stratify=y, random_state=RANDOM_STATE
+    )
+    return train_idx, test_idx
+
+
 def get_scaled_data():
     """Return scaled X_train, X_test, and fitted scaler."""
     X_train, X_test, y_train, y_test = get_train_test_split()
@@ -102,6 +114,39 @@ def evaluate_model():
         "f1": f1_score(y_test, y_pred, zero_division=0),
         "roc_auc": roc_auc_score(y_test, y_proba),
         "confusion_matrix": confusion_matrix(y_test, y_pred),
+    }
+
+
+def get_train_test_metrics(model=None, scaler=None):
+    """
+    Return metrics for both training and test sets.
+    Useful for checking overfitting (train >> test suggests overfitting).
+    """
+    if model is None or scaler is None:
+        model, scaler = load_saved_model()
+
+    X_train, X_test, y_train, y_test = get_train_test_split()
+    X_train_s = scaler.transform(X_train)
+    X_test_s = scaler.transform(X_test)
+
+    y_pred_train = model.predict(X_train_s)
+    y_pred_test = model.predict(X_test_s)
+    y_proba_train = model.predict_proba(X_train_s)[:, 1]
+    y_proba_test = model.predict_proba(X_test_s)[:, 1]
+
+    def _metrics(y_true, y_pred, y_proba):
+        return {
+            "accuracy": accuracy_score(y_true, y_pred),
+            "precision": precision_score(y_true, y_pred, zero_division=0),
+            "recall": recall_score(y_true, y_pred, zero_division=0),
+            "f1": f1_score(y_true, y_pred, zero_division=0),
+            "roc_auc": roc_auc_score(y_true, y_proba),
+            "confusion_matrix": confusion_matrix(y_true, y_pred),
+        }
+
+    return {
+        "train": _metrics(y_train, y_pred_train, y_proba_train),
+        "test": _metrics(y_test, y_pred_test, y_proba_test),
     }
 
 

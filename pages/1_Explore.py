@@ -10,6 +10,7 @@ from src.explain import get_shap_importance
 
 st.set_page_config(page_title="Explore | Breast Tumor Explorer", layout="wide")
 st.title("Explore Tumor Morphology")
+st.caption("All charts are generated live from the data. No external plot files needed.")
 
 # Load data (cached)
 @st.cache_data
@@ -27,18 +28,47 @@ shap_imp = get_shap_imp()
 
 # Class distribution
 st.subheader("Class Distribution")
-col1, col2 = st.columns(2)
-with col1:
-    counts = df["diagnosis"].value_counts().sort_index()
-    fig_bar = px.bar(
-        x=["Benign", "Malignant"],
-        y=[counts.get(0, 0), counts.get(1, 0)],
-        labels={"x": "Diagnosis", "y": "Count"},
-        color=[0, 1],
-        color_continuous_scale=["#2ecc71", "#e74c3c"],
+counts = df["diagnosis"].value_counts().sort_index()
+fig_bar = px.bar(
+    x=["Benign", "Malignant"],
+    y=[counts.get(0, 0), counts.get(1, 0)],
+    labels={"x": "Diagnosis", "y": "Count"},
+    color=[0, 1],
+    color_continuous_scale=["#2ecc71", "#e74c3c"],
+)
+fig_bar.update_layout(showlegend=False, coloraxis_showscale=False)
+st.plotly_chart(fig_bar, width="stretch")
+
+# Correlation heatmap
+st.subheader("Feature Correlation Heatmap")
+st.markdown(
+    """
+**What this heatmap shows:** Each cell shows the **correlation** between two features (−1 to +1). 
+- **Blue** = positive correlation (features tend to increase together; diagonal is +1, so same feature vs itself is blue)
+- **Red** = negative correlation (one increases as the other decreases)
+- **White** = no linear relationship
+
+**What the data tells us:**
+- **Strong blocks** — Radius, perimeter, and area are highly correlated (they measure related aspects of nucleus size). 
+  This is expected: perimeter ∝ radius, area ∝ radius².
+- **Mean / SE / worst clusters** — Each base feature (e.g. radius) has three variants (mean, standard error, worst). 
+  These often correlate within their group.
+- **Multicollinearity** — Some features carry redundant information. The model can still use them, but SHAP helps 
+  identify which features drive predictions most.
+"""
+)
+corr = df.drop(columns=["diagnosis"]).corr()
+fig_corr = go.Figure(
+    data=go.Heatmap(
+        z=corr.values,
+        x=corr.columns,
+        y=corr.columns,
+        colorscale="RdBu",
+        zmid=0,
     )
-    fig_bar.update_layout(showlegend=False, coloraxis_showscale=False)
-    st.plotly_chart(fig_bar, use_container_width=True)
+)
+fig_corr.update_layout(height=700)
+st.plotly_chart(fig_corr, width="stretch")
 
 # Demarcation: feature distributions by diagnosis
 st.subheader("Demarcation — Benign vs Malignant Feature Values")
@@ -48,7 +78,11 @@ DEMARCATION_FEATURES = ["radius_worst", "concavity_worst", "concave_points_worst
 df_plot = df.copy()
 df_plot["Diagnosis"] = df_plot["diagnosis"].map({0: "Benign", 1: "Malignant"})
 
-for feat in DEMARCATION_FEATURES[:2]:  # Show 2 for brevity
+# Show all 4 demarcation charts in 2x2 grid
+row1_col1, row1_col2 = st.columns(2)
+row2_col1, row2_col2 = st.columns(2)
+demarcation_cols = [row1_col1, row1_col2, row2_col1, row2_col2]
+for i, feat in enumerate(DEMARCATION_FEATURES):
     fig = px.box(
         df_plot,
         x="Diagnosis",
@@ -57,7 +91,7 @@ for feat in DEMARCATION_FEATURES[:2]:  # Show 2 for brevity
         color_discrete_map={"Benign": "#2ecc71", "Malignant": "#e74c3c"},
     )
     fig.update_layout(title=f"{feat} by diagnosis", showlegend=False)
-    st.plotly_chart(fig, use_container_width=True)
+    demarcation_cols[i].plotly_chart(fig, width="stretch")
 
 # SHAP global importance
 st.subheader("Top Predictive Features (SHAP)")
@@ -70,4 +104,4 @@ fig_shap = px.bar(
     labels={"x": "Mean |SHAP|", "y": "Feature"},
 )
 fig_shap.update_layout(height=400)
-st.plotly_chart(fig_shap, use_container_width=True)
+st.plotly_chart(fig_shap, width="stretch")
