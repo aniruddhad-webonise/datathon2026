@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layer 1 Verification Report</title>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 2rem; background: #1a1a1a; color: #e0e0e0; }
+        h1 { color: #fff; }
+        h2 { color: #bdc3c7; margin-top: 2rem; }
+        table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+        th, td { border: 1px solid #444; padding: 8px 12px; text-align: left; }
+        th { background: #2c3e50; color: #ecf0f1; }
+        tr:nth-child(even) { background: #252525; }
+        tr:hover { background: #333; }
+        .summary { max-width: 400px; }
+        .meta { color: #95a5a6; font-size: 0.9em; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <h1>Layer 1 Verification Report</h1>
+    <p class="meta">20 malignant + 10 benign synthetic remarks | Single-pass (no follow-up)</p>
+
+    <h2>Summary</h2>
+    <table class="summary">
+        <thead><tr><th>Priority bucket</th><th>Total</th><th>Malignant (M)</th><th>Benign (B)</th></tr></thead>
+        <tbody>
+            <tr><td>P1 highest review priority</td><td>11</td><td>11</td><td>0</td></tr><tr><td>P2 expedited review priority</td><td>17</td><td>9</td><td>8</td></tr><tr><td>P3 routine review priority</td><td>2</td><td>0</td><td>2</td></tr>
+        </tbody>
+    </table>
+
+    <h2>Results</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Diag</th>
+                <th>Remark</th>
+                <th>Priority</th>
+                <th>lump</th>
+                <th>firmness</th>
+                <th>Reasoning</th>
+                <th>Error</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+        <tr>
+            <td>854002</td>
+            <td><span style="background:#c0392b;color:#fff;padding:2px 6px;border-radius:4px;">M</span></td>
+            <td style="max-width:280px;font-size:0.9em;">I noticed a firm lump in my left breast that feels uneven and has not gone away for a few weeks.</td>
+            <td style="background:#c0392b22;color:#c0392b;font-weight:600;">P1 highest review priority</td>
+            <td>true</td>
+            <td>firm</td>
+            <td style="max-width:220px;font-size:0.85em;">A breast lump is described. | The lump is described as firm or hard. | The change appears to have persisted over time.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>90439701</td>
+            <td><span style="background:#c0392b;color:#fff;padding:2px 6px;border-radius:4px;">M</span></td>
+            <td style="max-width:280px;font-size:0.9em;">There is a hard area near the nipple of my left breast that feels irregular compared with the surrounding tissue.</td>
+            <td style="background:#e67e2222;color:#e67e22;font-weight:600;">P2 expedited review priority</td>
+            <td>true</td>
+            <td>hard</td>
+            <td style="max-width:220px;font-size:0.85em;">A breast lump is described. | The lump is described as firm or hard. | Because the complaint describes a lump, this case is being prioritized for expedited review.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>8911163</td>
+            <td><span style="background:#c0392b;color:#fff;padding:2px 6px;border-radius:4px;">M</span></td>
+            <td style="max-width:280px;font-size:0.9em;">I noticed a larger lump in my right breast that feels rounded but unusual.</td>
+            <td style="background:#e67e2222;color:#e67e22;font-weight:600;">P2 expedited review priority</td>
+            <td>true</td>
+            <td>unknown</td>
+            <td style="max-width:220px;font-size:0.85em;">A breast lump is described. | Because the complaint describes a lump, this case is being prioritized for expedited review. | This priority reflects review urgency only and is not a diagnosis.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>866674</td>
+            <td><span style="background:#c0392b;color:#fff;padding:2px 6px;border-radius:4px;">M</span></td>
+            <td style="max-width:280px;font-size:0.9em;">I found a small lump in my right breast that feels a bit firm, but I'm not sure if it has changed.</td>
+            <td style="background:#e67e2222;color:#e67e22;font-weight:600;">P2 expedited review priority</td>
+            <td>true</td>
+            <td>firm</td>
+            <td style="max-width:220px;font-size:0.85em;">A breast lump is described. | The lump is described as firm or hard. | Because the complaint describes a lump, this case is being prioritized for expedited review.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>86135502</td>
+            <td><span style="background:#c0392b;color:#fff;padding:2px 6px;border-radius:4px;">M</span></td>
+            <td style="max-width:280px;font-size:0.9em;">I noticed a firm lump in my right breast that feels uneven and has not gone away for a few weeks. I noticed some dimplin…</td>
+            <td style="background:#c0392b22;color:#c0392b;font-weight:600;">P1 highest review priority</td>
+            <td>true</td>
+            <td>firm</td>
+            <td style="max-width:220px;font-size:0.85em;">Skin change (dimpling, pulling, puckering) is described. | This is a structural warning feature that warrants highest review priority. | This priority reflects review urgency only and is not a diagnosis.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>926682</td>
+            <td><span style="background:#c0392b;color:#fff;padding:2px 6px;border-radius:4px;">M</span></td>
+            <td style="max-width:280px;font-size:0.9em;">I noticed a firm lump in my left breast that feels uneven and has not gone away for a few weeks.</td>
+            <td style="background:#c0392b22;color:#c0392b;font-weight:600;">P1 highest review priority</td>
+            <td>true</td>
+            <td>firm</td>
+            <td style="max-width:220px;font-size:0.85em;">A breast lump is described. | The lump is described as firm or hard. | The change appears to have persisted over time.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>857637</td>
+            <td><span style="background:#c0392b;color:#fff;padding:2px 6px;border-radius:4px;">M</span></td>
+            <td style="max-width:280px;font-size:0.9em;">I noticed a firm lump in my right breast that feels uneven and has not gone away for a few weeks.</td>
+            <td style="background:#c0392b22;color:#c0392b;font-weight:600;">P1 highest review priority</td>
+            <td>true</td>
+            <td>firm</td>
+            <td style="max-width:220px;font-size:0.85em;">A breast lump is described. | The lump is described as firm or hard. | The change appears to have persisted over time.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>9110732</td>
+            <td><span style="background:#c0392b;color:#fff;padding:2px 6px;border-radius:4px;">M</span></td>
+            <td style="max-width:280px;font-size:0.9em;">I noticed a firm lump in my left breast that feels uneven and has not gone away for a few weeks. I noticed some dimpling…</td>
+            <td style="background:#c0392b22;color:#c0392b;font-weight:600;">P1 highest review priority</td>
+            <td>true</td>
+            <td>firm</td>
+            <td style="max-width:220px;font-size:0.85em;">Skin change (dimpling, pulling, puckering) is described. | This is a structural warning feature that warrants highest review priority. | This priority reflects review urgency only and is not a diagnosis.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>84501001</td>
+            <td><span style="background:#c0392b;color:#fff;padding:2px 6px;border-radius:4px;">M</span></td>
+            <td style="max-width:280px;font-size:0.9em;">I noticed a firm area near the outer side of my left breast, but it is hard to tell whether it is different from before.</td>
+            <td style="background:#e67e2222;color:#e67e22;font-weight:600;">P2 expedited review priority</td>
+            <td>true</td>
+            <td>firm</td>
+            <td style="max-width:220px;font-size:0.85em;">A breast lump is described. | The lump is described as firm or hard. | Because the complaint describes a lump, this case is being prioritized for expedited review.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>875938</td>
+            <td><span style="background:#c0392b;color:#fff;padding:2px 6px;border-radius:4px;">M</span></td>
+            <td style="max-width:280px;font-size:0.9em;">I found a small lump in my right breast that feels a bit firm, but I'm not sure if it has changed.</td>
+            <td style="background:#e67e2222;color:#e67e22;font-weight:600;">P2 expedited review priority</td>
+            <td>true</td>
+            <td>firm</td>
+            <td style="max-width:220px;font-size:0.85em;">A breast lump is described. | The lump is described as firm or hard. | Because the complaint describes a lump, this case is being prioritized for expedited review.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>889719</td>
+            <td><span style="background:#c0392b;color:#fff;padding:2px 6px;border-radius:4px;">M</span></td>
+            <td style="max-width:280px;font-size:0.9em;">I found a lump in my left breast that feels firm and different from before.</td>
+            <td style="background:#e67e2222;color:#e67e22;font-weight:600;">P2 expedited review priority</td>
+            <td>true</td>
+            <td>firm</td>
+            <td style="max-width:220px;font-size:0.85em;">A breast lump is described. | The lump is described as firm or hard. | Because the complaint describes a lump, this case is being prioritized for expedited review.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>911916</td>
+            <td><span style="background:#c0392b;color:#fff;padding:2px 6px;border-radius:4px;">M</span></td>
+            <td style="max-width:280px;font-size:0.9em;">There is a hard area near the upper outer part of my left breast that feels irregular compared with the surrounding tiss…</td>
+            <td style="background:#c0392b22;color:#c0392b;font-weight:600;">P1 highest review priority</td>
+            <td>true</td>
+            <td>hard</td>
+            <td style="max-width:220px;font-size:0.85em;">Skin change (dimpling, pulling, puckering) is described. | This is a structural warning feature that warrants highest review priority. | This priority reflects review urgency only and is not a diagnosis.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>89812</td>
+            <td><span style="background:#c0392b;color:#fff;padding:2px 6px;border-radius:4px;">M</span></td>
+            <td style="max-width:280px;font-size:0.9em;">I noticed a firm lump in my right breast that feels uneven and has not gone away for a few weeks.</td>
+            <td style="background:#c0392b22;color:#c0392b;font-weight:600;">P1 highest review priority</td>
+            <td>true</td>
+            <td>firm</td>
+            <td style="max-width:220px;font-size:0.85em;">A breast lump is described. | The lump is described as firm or hard. | The change appears to have persisted over time.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>869691</td>
+            <td><span style="background:#c0392b;color:#fff;padding:2px 6px;border-radius:4px;">M</span></td>
+            <td style="max-width:280px;font-size:0.9em;">There is a spot near the upper outer part of my left breast that feels unusual and a bit irregular. There is slight swel…</td>
+            <td style="background:#c0392b22;color:#c0392b;font-weight:600;">P1 highest review priority</td>
+            <td>unknown</td>
+            <td>unknown</td>
+            <td style="max-width:220px;font-size:0.85em;">Underarm swelling or axillary lump is described. | This is a structural concern that warrants highest review priority. | This priority reflects review urgency only and is not a diagnosis.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>84799002</td>
+            <td><span style="background:#c0392b;color:#fff;padding:2px 6px;border-radius:4px;">M</span></td>
+            <td style="max-width:280px;font-size:0.9em;">I found a lump in my left breast that feels firm and different from before. There is slight swelling under my arm.</td>
+            <td style="background:#c0392b22;color:#c0392b;font-weight:600;">P1 highest review priority</td>
+            <td>true</td>
+            <td>firm</td>
+            <td style="max-width:220px;font-size:0.85em;">Underarm swelling or axillary lump is described. | This is a structural concern that warrants highest review priority. | This priority reflects review urgency only and is not a diagnosis.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>916838</td>
+            <td><span style="background:#c0392b;color:#fff;padding:2px 6px;border-radius:4px;">M</span></td>
+            <td style="max-width:280px;font-size:0.9em;">I noticed a firm lump in my left breast that feels uneven and has not gone away for a few weeks.</td>
+            <td style="background:#c0392b22;color:#c0392b;font-weight:600;">P1 highest review priority</td>
+            <td>true</td>
+            <td>firm</td>
+            <td style="max-width:220px;font-size:0.85em;">A breast lump is described. | The lump is described as firm or hard. | The change appears to have persisted over time.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>901288</td>
+            <td><span style="background:#c0392b;color:#fff;padding:2px 6px;border-radius:4px;">M</span></td>
+            <td style="max-width:280px;font-size:0.9em;">I noticed a firm area near the outer side of my right breast, but it is hard to tell whether it is different from before…</td>
+            <td style="background:#e67e2222;color:#e67e22;font-weight:600;">P2 expedited review priority</td>
+            <td>true</td>
+            <td>firm</td>
+            <td style="max-width:220px;font-size:0.85em;">A breast lump is described. | The lump is described as firm or hard. | Because the complaint describes a lump, this case is being prioritized for expedited review.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>849014</td>
+            <td><span style="background:#c0392b;color:#fff;padding:2px 6px;border-radius:4px;">M</span></td>
+            <td style="max-width:280px;font-size:0.9em;">There is a hard area near the outer side of my left breast that feels irregular compared with the surrounding tissue.</td>
+            <td style="background:#e67e2222;color:#e67e22;font-weight:600;">P2 expedited review priority</td>
+            <td>true</td>
+            <td>hard</td>
+            <td style="max-width:220px;font-size:0.85em;">A breast lump is described. | The lump is described as firm or hard. | Because the complaint describes a lump, this case is being prioritized for expedited review.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>926954</td>
+            <td><span style="background:#c0392b;color:#fff;padding:2px 6px;border-radius:4px;">M</span></td>
+            <td style="max-width:280px;font-size:0.9em;">There is a hard area near the armpit of my left breast that feels irregular compared with the surrounding tissue. The sk…</td>
+            <td style="background:#c0392b22;color:#c0392b;font-weight:600;">P1 highest review priority</td>
+            <td>true</td>
+            <td>hard</td>
+            <td style="max-width:220px;font-size:0.85em;">Skin change (dimpling, pulling, puckering) is described. | This is a structural warning feature that warrants highest review priority. | This priority reflects review urgency only and is not a diagnosis.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>8712289</td>
+            <td><span style="background:#c0392b;color:#fff;padding:2px 6px;border-radius:4px;">M</span></td>
+            <td style="max-width:280px;font-size:0.9em;">There is a hard area near the outer side of my left breast that feels irregular compared with the surrounding tissue.</td>
+            <td style="background:#e67e2222;color:#e67e22;font-weight:600;">P2 expedited review priority</td>
+            <td>true</td>
+            <td>hard</td>
+            <td style="max-width:220px;font-size:0.85em;">A breast lump is described. | The lump is described as firm or hard. | Because the complaint describes a lump, this case is being prioritized for expedited review.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>903811</td>
+            <td><span style="background:#27ae60;color:#fff;padding:2px 6px;border-radius:4px;">B</span></td>
+            <td style="max-width:280px;font-size:0.9em;">I noticed a firm area near the upper outer part of my right breast, but it is hard to tell whether it is different from …</td>
+            <td style="background:#e67e2222;color:#e67e22;font-weight:600;">P2 expedited review priority</td>
+            <td>true</td>
+            <td>firm</td>
+            <td style="max-width:220px;font-size:0.85em;">A breast lump is described. | The lump is described as firm or hard. | Because the complaint describes a lump, this case is being prioritized for expedited review.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>864033</td>
+            <td><span style="background:#27ae60;color:#fff;padding:2px 6px;border-radius:4px;">B</span></td>
+            <td style="max-width:280px;font-size:0.9em;">I noticed a firm area near the armpit of my right breast, but it is hard to tell whether it is different from before.</td>
+            <td style="background:#e67e2222;color:#e67e22;font-weight:600;">P2 expedited review priority</td>
+            <td>true</td>
+            <td>firm</td>
+            <td style="max-width:220px;font-size:0.85em;">A breast lump is described. | The lump is described as firm or hard. | Because the complaint describes a lump, this case is being prioritized for expedited review.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>91227</td>
+            <td><span style="background:#27ae60;color:#fff;padding:2px 6px;border-radius:4px;">B</span></td>
+            <td style="max-width:280px;font-size:0.9em;">There has been some mild soreness and a small area that feels unusual in my right breast.</td>
+            <td style="background:#27ae6022;color:#27ae60;font-weight:600;">P3 routine review priority</td>
+            <td>unknown</td>
+            <td>unknown</td>
+            <td style="max-width:220px;font-size:0.85em;">Soreness or tenderness is described. | No clear lump or structural warning sign is described. | This case is assigned routine review priority.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>914101</td>
+            <td><span style="background:#27ae60;color:#fff;padding:2px 6px;border-radius:4px;">B</span></td>
+            <td style="max-width:280px;font-size:0.9em;">I have some tenderness in my right breast and noticed a small rounded lump-like area.</td>
+            <td style="background:#e67e2222;color:#e67e22;font-weight:600;">P2 expedited review priority</td>
+            <td>true</td>
+            <td>unknown</td>
+            <td style="max-width:220px;font-size:0.85em;">A breast lump is described. | Because the complaint describes a lump, this case is being prioritized for expedited review. | This priority reflects review urgency only and is not a diagnosis.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>868223</td>
+            <td><span style="background:#27ae60;color:#fff;padding:2px 6px;border-radius:4px;">B</span></td>
+            <td style="max-width:280px;font-size:0.9em;">I have some tenderness in my right breast and noticed a small rounded lump-like area.</td>
+            <td style="background:#e67e2222;color:#e67e22;font-weight:600;">P2 expedited review priority</td>
+            <td>true</td>
+            <td>unknown</td>
+            <td style="max-width:220px;font-size:0.85em;">A breast lump is described. | Because the complaint describes a lump, this case is being prioritized for expedited review. | This priority reflects review urgency only and is not a diagnosis.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>921386</td>
+            <td><span style="background:#27ae60;color:#fff;padding:2px 6px;border-radius:4px;">B</span></td>
+            <td style="max-width:280px;font-size:0.9em;">I found a small lump in my left breast that feels a bit firm, but I'm not sure if it has changed.</td>
+            <td style="background:#e67e2222;color:#e67e22;font-weight:600;">P2 expedited review priority</td>
+            <td>true</td>
+            <td>firm</td>
+            <td style="max-width:220px;font-size:0.85em;">A breast lump is described. | The lump is described as firm or hard. | Because the complaint describes a lump, this case is being prioritized for expedited review.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>859196</td>
+            <td><span style="background:#27ae60;color:#fff;padding:2px 6px;border-radius:4px;">B</span></td>
+            <td style="max-width:280px;font-size:0.9em;">I have some tenderness in my left breast and noticed a small rounded lump-like area.</td>
+            <td style="background:#e67e2222;color:#e67e22;font-weight:600;">P2 expedited review priority</td>
+            <td>true</td>
+            <td>unknown</td>
+            <td style="max-width:220px;font-size:0.85em;">A breast lump is described. | Because the complaint describes a lump, this case is being prioritized for expedited review. | This priority reflects review urgency only and is not a diagnosis.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>868682</td>
+            <td><span style="background:#27ae60;color:#fff;padding:2px 6px;border-radius:4px;">B</span></td>
+            <td style="max-width:280px;font-size:0.9em;">I found a small lump in my left breast that feels a bit firm, but I'm not sure if it has changed.</td>
+            <td style="background:#e67e2222;color:#e67e22;font-weight:600;">P2 expedited review priority</td>
+            <td>true</td>
+            <td>firm</td>
+            <td style="max-width:220px;font-size:0.85em;">A breast lump is described. | The lump is described as firm or hard. | Because the complaint describes a lump, this case is being prioritized for expedited review.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>906616</td>
+            <td><span style="background:#27ae60;color:#fff;padding:2px 6px;border-radius:4px;">B</span></td>
+            <td style="max-width:280px;font-size:0.9em;">I found a small lump in my right breast that feels a bit firm.</td>
+            <td style="background:#e67e2222;color:#e67e22;font-weight:600;">P2 expedited review priority</td>
+            <td>true</td>
+            <td>firm</td>
+            <td style="max-width:220px;font-size:0.85em;">A breast lump is described. | The lump is described as firm or hard. | Because the complaint describes a lump, this case is being prioritized for expedited review.</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>88466802</td>
+            <td><span style="background:#27ae60;color:#fff;padding:2px 6px;border-radius:4px;">B</span></td>
+            <td style="max-width:280px;font-size:0.9em;">My right breast has felt a little sore, and I noticed a subtle smooth area that feels different.</td>
+            <td style="background:#27ae6022;color:#27ae60;font-weight:600;">P3 routine review priority</td>
+            <td>unknown</td>
+            <td>unknown</td>
+            <td style="max-width:220px;font-size:0.85em;">Soreness or tenderness is described. | No clear lump or structural warning sign is described. | This case is assigned routine review priority.</td>
+            <td>—</td>
+        </tr>
+        </tbody>
+    </table>
+</body>
+</html>

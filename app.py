@@ -14,7 +14,7 @@ st.markdown(
 An interactive, explainable AI prototype that helps users understand how cell nucleus 
 features relate to breast tumor malignancy and interactively explore diagnostic risk.
 
-**Use the sidebar** to navigate to Explore, Predict, or Simulate.
+**Use the sidebar** to navigate to Intake (Layer 1), Explore, Predict, or Simulate.
 """
 )
 
